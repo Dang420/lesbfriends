@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Blank Project</title><meta name="title" content="Blank Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAPPHIC | DARK MODE</title>
+    
+    <style>
+        :root {
+            --hot-pink: #ff007f;
+            --deep-magenta: #880044;
+            --electric-purple: #9d00ff;
+            --obsidian: #0a0a0a;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial Black', sans-serif;
+            background-color: var(--obsidian);
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        /* Ambient Pink Glow */
+        .glow-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 10%, var(--deep-magenta) 0%, transparent 30%),
+                radial-gradient(circle at 90% 90%, var(--hot-pink) 0%, transparent 30%);
+            opacity: 0.6;
+            z-index: -1;
+            filter: blur(60px);
+        }
+
+        .container {
+            padding: 50px;
+            border: 4px solid var(--hot-pink);
+            background: rgba(10, 10, 10, 0.9);
+            box-shadow: 0 0 20px var(--hot-pink), inset 0 0 10px var(--hot-pink);
+            max-width: 85%;
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 12vw, 5rem);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            color: var(--white);
+            text-shadow: 3px 3px 0px var(--hot-pink);
+        }
+
+        .tagline {
+            color: var(--hot-pink);
+            font-size: 1.2rem;
+            margin: 15px 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            box-sizing: border-box;
+            background: #1a1a1a;
+            border: 2px solid var(--deep-magenta);
+            color: var(--white);
+            margin-bottom: 10px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--hot-pink);
+            box-shadow: 0 0 10px var(--hot-pink);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background: var(--hot-pink);
+            color: var(--white);
+            font-weight: 900;
+            font-size: 1.2rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 4px 4px 0px var(--white);
+        }
+
+        button:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--white);
+        }
+
+        /* The Ticker Tape */
+        .marquee {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--hot-pink);
+            color: var(--obsidian);
+            white-space: nowrap;
+            padding: 10px 0;
+            font-size: 1.5rem;
+            overflow: hidden;
+            font-weight: 900;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: scroll 15s linear infinite;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+    </style>
+
+
+
+    <div class="glow-overlay"></div>
+    
+    <div class="container">
+        <h1>SAPPHIC<br>CLUB.</h1>
+        <p class="tagline">The dark side is brighter here.</p>
+        
+        <form id="waitlist-form">
+            <input type="email" id="email" placeholder="EMAIL@DOMAIN.COM" required="">
+            <button type="submit">ENTER THE VOID</button>
+        </form>
+        <p id="message" style="margin-top: 15px;"></p>
+    </div>
+
+    <div class="marquee">
+        <div class="marquee-content">
+            QUEER JOY IS RESISTANCE • NO TERFS • NO COPS • REAL CONNECTION • BUILT FOR US • ALL THE GIRLS • STAY LOUD •
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('waitlist-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const msg = document.getElementById('message');
+            
+            msg.innerHTML = "SYSTEM ACCESS GRANTED. CHECK YOUR INBOX.";
+            msg.style.color = "var(--hot-pink)";
+            msg.style.fontWeight = "bold";
+            
+            this.style.opacity = "0.3";
+            this.style.pointerEvents = "none";
+        });
+    </script>
+
+
+<script src="./script.js"></script></body></html>
